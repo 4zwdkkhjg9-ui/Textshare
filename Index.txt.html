@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GroupChat AI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050711">
+<link rel="manifest" href="manifest.json">
+<title>GroupChat AI iPhone Venture Console</title>
+<style>
+:root{
+  --bg:#050711;--text:#f4f8ff;--muted:#a8b5d6;--cyan:#20efff;--pink:#ff4ce2;--green:#8dff8a;--yellow:#ffd36a;--red:#ff6688;--violet:#a77cff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:
+radial-gradient(circle at 12% 0%,rgba(32,239,255,.20),transparent 330px),
+radial-gradient(circle at 90% 16%,rgba(255,76,226,.16),transparent 330px),
+linear-gradient(180deg,#040610,#080b18 52%,#03040a);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background:
+linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:34px 34px}
+.page{width:100%;max-width:900px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 86px;position:relative;z-index:1}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(32,239,255,.35);background:rgba(32,239,255,.08);padding:9px 12px;border-radius:999px;color:#defcff;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 14px var(--green)}
+h1{font-size:clamp(42px,14vw,84px);line-height:.88;letter-spacing:-.075em;margin:20px 0 14px}
+.grad{background:linear-gradient(90deg,#fff,var(--cyan),var(--violet),var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.42;color:#c9d5ee;margin:0 0 18px}
+.notice{border:1px solid rgba(141,255,138,.28);background:rgba(141,255,138,.08);border-radius:18px;padding:13px;color:#eaffef;font-size:14px;line-height:1.35;margin:12px 0 20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.actions a,.actions button{min-height:52px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(32,239,255,.17),rgba(255,76,226,.17));color:#fff;font-size:16px;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;font-family:inherit}
+.actions button{grid-column:1/-1;background:rgba(255,255,255,.08)}
+.kpis{display:grid;gap:12px;margin:15px 0 28px}
+.kpi{border:1px solid rgba(255,255,255,.13);background:linear-gradient(140deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border-radius:24px;padding:18px}
+.kpi small{display:block;color:var(--muted);font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.kpi b{display:block;margin-top:7px;font-size:38px;line-height:1}
+.phoneWrap{margin:28px auto;max-width:410px;border-radius:44px;padding:12px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.04));box-shadow:0 22px 80px rgba(0,0,0,.55)}
+.phone{border-radius:34px;overflow:hidden;background:#080d18;border:1px solid rgba(255,255,255,.12)}
+.phoneTop{padding:18px 16px 12px;border-bottom:1px solid rgba(255,255,255,.11);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.topline{display:flex;justify-content:space-between;color:#dce8ff;font-size:13px}
+.groupTitle{font-size:21px;line-height:1.08;font-weight:950;margin-top:14px}
+.groupSub{color:var(--muted);margin-top:4px;font-size:14px}
+.chat{padding:14px;display:flex;flex-direction:column;gap:10px;min-height:390px;max-height:430px;overflow:hidden}
+.bubble{max-width:90%;padding:11px 13px;border-radius:19px;font-size:14px;line-height:1.32;border:1px solid rgba(255,255,255,.10)}
+.bubble small{display:block;opacity:.76;font-weight:900;margin-bottom:4px}
+.left{align-self:flex-start;background:rgba(255,255,255,.075)}
+.right{align-self:flex-end;background:linear-gradient(135deg,rgba(32,239,255,.20),rgba(122,167,255,.14))}
+.ai{align-self:center;max-width:96%;background:linear-gradient(135deg,rgba(255,76,226,.18),rgba(32,239,255,.14));border-color:rgba(32,239,255,.25)}
+.system{align-self:center;max-width:96%;text-align:center;background:rgba(141,255,138,.08);border-color:rgba(141,255,138,.22);color:#eaffef}
+.composer{display:grid;grid-template-columns:1fr 74px;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,.11)}
+.composer input{width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;border-radius:17px;padding:12px 13px;font-size:16px;outline:none}
+.composer button,.primary{border:0;border-radius:16px;color:#061018;background:linear-gradient(90deg,var(--cyan),var(--green));font-weight:950;font-family:inherit;font-size:15px}
+section{padding:30px 0}
+h2{font-size:clamp(31px,9vw,54px);line-height:.95;letter-spacing:-.055em;margin:0 0 10px}
+.sectionIntro{margin:0 0 14px;color:var(--muted);line-height:1.45;font-size:17px}
+.card{border:1px solid rgba(255,255,255,.13);background:
+radial-gradient(circle at 8% 0%,rgba(32,239,255,.13),transparent 240px),
+radial-gradient(circle at 100% 100%,rgba(255,76,226,.11),transparent 250px),
+linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border-radius:28px;padding:18px;margin-bottom:14px;box-shadow:0 18px 60px rgba(0,0,0,.23)}
+.card h3{font-size:25px;margin:0 0 16px;letter-spacing:-.03em}
+details{border:1px solid rgba(255,255,255,.11);border-radius:22px;background:rgba(0,0,0,.16);padding:0;margin-bottom:12px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:16px 16px;font-size:20px;font-weight:950;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;color:var(--cyan)}
+details[open] summary:after{content:"−"}
+.controlBody{padding:0 16px 16px}
+.sliderItem{margin:0 0 18px}
+.sliderItem label{display:flex;justify-content:space-between;gap:10px;color:#d8e5ff;font-size:15px;font-weight:900;margin-bottom:10px}
+.sliderItem span{color:#fff;white-space:nowrap}
+input[type=range]{width:100%;min-height:38px;accent-color:var(--cyan)}
+input[type=number]{width:100%;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.20);color:#fff;border-radius:16px;padding:12px;font-size:16px}
+.costGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;color:#d8e5ff;font-size:13px;font-weight:900;margin-bottom:7px}
+.resultTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.resultTop small{display:block;color:var(--muted);font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.resultTop h3{font-size:22px;margin:6px 0 0;letter-spacing:-.025em}
+.pillScore{width:66px;height:66px;border-radius:22px;background:linear-gradient(135deg,var(--cyan),var(--pink));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#051018;font-weight:950;box-shadow:0 0 22px rgba(32,239,255,.18);flex-shrink:0}
+.pillScore span{font-size:24px;line-height:1}.pillScore small{font-size:9px;color:#061018;letter-spacing:.06em}
+.bigMoney{font-size:52px;font-weight:950;letter-spacing:-.055em;line-height:1;margin:18px 0 14px}
+.bigMoney span{background:linear-gradient(90deg,var(--cyan),var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigMoney em{display:block;font-size:14px;font-style:normal;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:7px}
+.profitBadge{display:inline-flex;padding:9px 12px;border-radius:999px;font-weight:900}
+.good{background:rgba(141,255,138,.12);color:#dfffe0;border:1px solid rgba(141,255,138,.25)}
+.bad{background:rgba(255,102,136,.12);color:#ffe1e7;border:1px solid rgba(255,102,136,.25)}
+.miniGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mini{border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.18);border-radius:20px;padding:14px;min-height:92px}
+.mini small{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.10em;text-transform:uppercase}
+.mini b{display:block;margin-top:7px;font-size:22px;word-break:break-word}
+.bars,.stack{display:grid;gap:13px;margin-top:16px}
+.barTop{display:flex;justify-content:space-between;color:#dce8ff;font-weight:900;font-size:14px;gap:8px}
+.barTop b{white-space:nowrap}
+.track{height:18px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08)}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .15s ease}
+.fill.green{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.fill.red{background:linear-gradient(90deg,var(--red),var(--yellow))}
+.fill.pink{background:linear-gradient(90deg,var(--pink),var(--violet))}
+.fill.yellow{background:linear-gradient(90deg,var(--yellow),var(--pink))}
+.fill.cyan{background:linear-gradient(90deg,var(--cyan),var(--violet))}
+canvas{width:100%;height:260px;border:1px solid rgba(255,255,255,.10);border-radius:22px;background:rgba(0,0,0,.16)}
+.tableWrap{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,.10)}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+th{color:#dffcff;background:rgba(32,239,255,.08)}
+td{color:#c5d3ee}
+.road{border-left:2px solid rgba(32,239,255,.55);padding:0 0 18px 14px;position:relative}
+.road:before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:999px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.road b{display:block;font-size:17px}.road p,.note{margin:5px 0 0;color:var(--muted);line-height:1.42}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(3,4,10,.94) 25%,rgba(3,4,10,.99));display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sticky a{text-decoration:none;display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.14);color:#fff;font-weight:900;background:rgba(255,255,255,.08)}
+@media(min-width:760px){
+  .heroGrid,.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .card{margin-bottom:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero heroGrid">
+    <div>
+      <div class="tag"><span class="dot"></span> iPhone Safari / PWA version</div>
+      <h1>The AI number<br><span class="grad">inside the group chat.</span></h1>
+      <p class="lead">This runs on iPhone in Safari or as a Home Screen web app. It includes real sliders, charts, fake group chat, and the AI ingest cadence module.</p>
+      <div class="notice"><b>Important:</b> ChatGPT’s file preview may still block JavaScript. Open this in Safari, or host the folder on GitHub Pages / Netlify / Vercel, then “Add to Home Screen.”</div>
+      <div class="actions">
+        <a href="#model">Open model</a>
+        <a href="#forecast">Charts</a>
+        <button onclick="randomize()">Random viral scenario</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Cost / group / mo</small><b id="heroCost">$0</b></div>
+        <div class="kpi"><small>Gross margin</small><b id="heroMargin">0%</b></div>
+        <div class="kpi"><small>Viral lift score</small><b id="heroViral">0</b></div>
+      </div>
+    </div>
+
+    <div class="phoneWrap">
+      <div class="phone">
+        <div class="phoneTop"><div class="topline"><span>9:41</span><span>5G ◐</span></div><div class="groupTitle">Brian, Derek, Lindsay, John + 🤖</div><div class="groupSub">+1 AI added to “Facts & Stuff”</div></div>
+        <div class="chat" id="chat">
+          <div class="bubble system">Brian added +1 (872) AI-LOLZ to the conversation.</div>
+          <div class="bubble ai"><small>AI Number</small>I’m live. I’ll only jump in when summoned, useful, or when the take becomes a public safety issue.</div>
+          <div class="bubble left"><small>Derek</small>Is a hot dog a taco?</div>
+          <div class="bubble right"><small>Brian</small>It’s maritime law. Canoes belong in water.</div>
+          <div class="bubble ai"><small>AI Number</small>Ruling: hot dog is a meat hammock. Court adjourned.</div>
+        </div>
+        <div class="composer"><input id="demoMsg" placeholder="Type fake group chaos"><button onclick="sendDemo()">Send</button></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="model">
+    <h2>Live forecast model</h2>
+    <p class="sectionIntro">Real sliders. Use Safari or a hosted PWA for full functionality.</p>
+
+    <div class="twoCol">
+      <div class="card">
+        <details open>
+          <summary>Core adoption</summary>
+          <div class="controlBody">
+            <div class="sliderItem"><label>Active group chats <span id="groupsVal"></span></label><input id="groups" type="range" min="100" max="250000" step="100" value="12000"></div>
+            <div class="sliderItem"><label>Messages / group / day <span id="msgsVal"></span></label><input id="msgs" type="range" min="3" max="260" step="1" value="38"></div>
+            <div class="sliderItem"><label>Monthly subscription price <span id="priceVal"></span></label><input id="price" type="range" min="0" max="18" step=".5" value="5"></div>
+          </div>
+        </details>
+        <details open>
+          <summary>AI ingest schedule</summary>
+          <div class="controlBody">
+            <div class="sliderItem"><label>Background ingest cadence <span id="cadenceLabel"></span></label><input id="cadence" type="range" min="0" max="5" step="1" value="0"></div>
+            <div class="sliderItem"><label>Directly asked % messages <span id="directAskVal"></span></label><input id="directAskPct" type="range" min="0" max="30" step="1" value="6"></div>
+            <div class="sliderItem"><label>AI evaluates % after ingest <span id="evalVal"></span></label><input id="evalPct" type="range" min="5" max="100" step="1" value="82"></div>
+            <div class="sliderItem"><label>AI replies to % evaluated <span id="replyVal"></span></label><input id="replyPct" type="range" min="1" max="55" step="1" value="9"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Memory + media</summary>
+          <div class="controlBody">
+            <div class="sliderItem"><label>Context memory window <span id="memoryVal"></span></label><input id="memoryDays" type="range" min="1" max="30" step="1" value="7"></div>
+            <div class="sliderItem"><label>MMS / media share <span id="mmsVal"></span></label><input id="mmsPct" type="range" min="0" max="35" step="1" value="4"></div>
+            <div class="sliderItem"><label>Saved media MB/group/month <span id="mediaMbVal"></span></label><input id="mediaMb" type="range" min="0" max="2000" step="10" value="180"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Cost assumptions</summary>
+          <div class="controlBody costGrid">
+            <div class="field"><label>SMS inbound $</label><input id="smsIn" type="number" step=".0001" value=".0083"></div>
+            <div class="field"><label>SMS outbound $</label><input id="smsOut" type="number" step=".0001" value=".0083"></div>
+            <div class="field"><label>MMS inbound $</label><input id="mmsIn" type="number" step=".0001" value=".0165"></div>
+            <div class="field"><label>MMS outbound $</label><input id="mmsOut" type="number" step=".0001" value=".0220"></div>
+            <div class="field"><label>AI ingest $</label><input id="aiIngest" type="number" step=".00001" value=".00035"></div>
+            <div class="field"><label>AI decision $</label><input id="aiEval" type="number" step=".00001" value=".00018"></div>
+            <div class="field"><label>AI reply $</label><input id="aiReply" type="number" step=".00001" value=".0012"></div>
+            <div class="field"><label>S3/GB/mo $</label><input id="s3Gb" type="number" step=".001" value=".023"></div>
+            <div class="field"><label>Hosting fixed $</label><input id="fixed" type="number" step="1" value="420"></div>
+            <div class="field"><label>Support/group $</label><input id="supportPerGroup" type="number" step=".01" value=".07"></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="resultTop">
+          <div><small>Current model result</small><h3 id="scenarioTitle">Loading...</h3></div>
+          <div class="pillScore"><span id="viralScore">0</span><small>viral</small></div>
+        </div>
+        <div class="bigMoney"><span id="revenue">$0</span><em>monthly revenue</em></div>
+        <div class="profitBadge good" id="profitBadge">$0 gross profit</div>
+        <p class="note" id="summaryLine"></p>
+        <div class="miniGrid">
+          <div class="mini"><small>Total cost</small><b id="cost">$0</b></div>
+          <div class="mini"><small>Gross margin</small><b id="margin">0%</b></div>
+          <div class="mini"><small>Cost / group</small><b id="perGroup">$0</b></div>
+          <div class="mini"><small>AI ingests/mo</small><b id="ingests">0</b></div>
+          <div class="mini"><small>AI replies/mo</small><b id="replies">0</b></div>
+          <div class="mini"><small>Break-even</small><b id="breakeven">0</b></div>
+        </div>
+        <div class="bars">
+          <div><div class="barTop"><span>Revenue</span><b id="barRevText">$0</b></div><div class="track"><div id="barRev" class="fill green"></div></div></div>
+          <div><div class="barTop"><span>Cost</span><b id="barCostText">$0</b></div><div class="track"><div id="barCost" class="fill red"></div></div></div>
+          <div><div class="barTop"><span>Profit</span><b id="barProfitText">$0</b></div><div class="track"><div id="barProfit" class="fill cyan"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forecast">
+    <h2>Charts</h2>
+    <p class="sectionIntro">Adoption curve and customer response sensitivity.</p>
+    <div class="card"><h3>Adoption scale curve</h3><canvas id="curve" width="900" height="430"></canvas></div>
+    <div class="card"><h3>Customer response outcomes</h3><canvas id="responseChart" width="900" height="430"></canvas></div>
+    <div class="card">
+      <h3>Forecast table</h3>
+      <div class="tableWrap"><table><thead><tr><th>Groups</th><th>Revenue/mo</th><th>Cost/mo</th><th>Profit/mo</th><th>AI ingests</th><th>AI replies</th><th>Margin</th></tr></thead><tbody id="forecastRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="future">
+    <h2>Where this could go</h2>
+    <p class="sectionIntro">The giant version becomes a programmable social participant across texts, trips, creators, events, sports leagues, and work crews.</p>
+    <div class="card">
+      <h3>12-month roadmap</h3>
+      <div class="road"><b>Months 1–2: SMS prototype</b><p>Activation, direct answering, quiet threshold, dashboard, consent commands.</p></div>
+      <div class="road"><b>Months 3–4: Personality engine</b><p>Helpful, savage, sports announcer, chaos goblin, trip planner, fantasy analyst.</p></div>
+      <div class="road"><b>Months 5–6: Memory controls</b><p>Opt-in memory, forget command, summaries, trust center, per-group personality.</p></div>
+      <div class="road"><b>Months 7–9: Viral loops</b><p>Quote of the week, group awards, shareable screenshots, invite credits, themed personas.</p></div>
+      <div class="road"><b>Months 10–12: Channel expansion</b><p>WhatsApp, Discord, Slack, RCS, app companion, creator personas, paid event tiers.</p></div>
+    </div>
+  </section>
+
+  <div class="sticky"><a href="#model">Model</a><a href="#forecast">Charts</a><a href="#future">Future</a></div>
+</div>
+
+<script>
+const ids=['groups','msgs','price','cadence','directAskPct','evalPct','replyPct','memoryDays','mmsPct','mediaMb','smsIn','smsOut','mmsIn','mmsOut','aiIngest','aiEval','aiReply','s3Gb','fixed','supportPerGroup'];
+const cadenceOptions=[{label:'Every text',hours:0,multiplier:'perMessage'},{label:'Once / hour',hours:1},{label:'Every 6 hours',hours:6},{label:'Every 12 hours',hours:12},{label:'Daily digest',hours:24},{label:'Only direct asks',hours:null}];
+function el(id){return document.getElementById(id)}
+function val(id){const n=parseFloat(el(id).value);return Number.isFinite(n)?n:0}
+function money(n,dec=false){const s=n<0?'-':'';n=Math.abs(n);return s+'$'+(dec?n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(n).toLocaleString())}
+function num(n){return Math.round(n).toLocaleString()}
+function model(groupOverride=null){
+ const groups=groupOverride??val('groups'),msgs=val('msgs'),price=val('price'),cadence=cadenceOptions[val('cadence')],directAskPct=val('directAskPct')/100,evalPct=val('evalPct')/100,replyPct=val('replyPct')/100,memoryDays=val('memoryDays'),mmsPct=val('mmsPct')/100,mediaMb=val('mediaMb');
+ const monthlyMessages=groups*msgs*30,directAskMessages=monthlyMessages*directAskPct;
+ let backgroundIngests=0;
+ if(cadence.multiplier==='perMessage')backgroundIngests=monthlyMessages;else if(cadence.hours===null)backgroundIngests=0;else backgroundIngests=groups*(24/cadence.hours)*30;
+ const totalIngests=Math.max(backgroundIngests,directAskMessages);
+ const evaluatedMessages=directAskMessages+(monthlyMessages-directAskMessages)*evalPct*(cadence.hours===null?0:1);
+ const replies=evaluatedMessages*replyPct+directAskMessages*.55;
+ const mms=monthlyMessages*mmsPct,sms=monthlyMessages-mms;
+ const inboundCost=sms*val('smsIn')+mms*val('mmsIn');
+ const outboundCost=replies*((1-mmsPct)*val('smsOut')+mmsPct*val('mmsOut'));
+ const aiCost=totalIngests*val('aiIngest')+evaluatedMessages*val('aiEval')+replies*val('aiReply');
+ const storedGb=groups*mediaMb/1024,s3Cost=storedGb*val('s3Gb')*Math.max(1,memoryDays/30),supportCost=groups*val('supportPerGroup'),fixed=val('fixed');
+ const cost=inboundCost+outboundCost+aiCost+s3Cost+supportCost+fixed,revenue=groups*price,profit=revenue-cost,margin=revenue>0?profit/revenue:0,perGroup=cost/Math.max(groups,1),variablePerGroup=(cost-fixed)/Math.max(groups,1),breakeven=price>variablePerGroup?Math.ceil(fixed/(price-variablePerGroup)):null;
+ let viral=32+Math.log(Math.max(groups,10))*5+replyPct*100*.7+msgs/90*6+mmsPct*100*.35;if(price>0&&price<=8)viral+=7;if(cadence.multiplier==='perMessage')viral+=4;if(cadence.hours===null)viral-=8;if(perGroup>price&&price>0)viral-=12;viral=Math.max(1,Math.min(99,Math.round(viral)));
+ return{groups,msgs,price,cadence,directAskPct,evalPct,replyPct,memoryDays,mmsPct,mediaMb,monthlyMessages,directAskMessages,totalIngests,evaluatedMessages,replies,cost,revenue,profit,margin,perGroup,breakeven,viral}
+}
+function setText(id,t){el(id).textContent=t}
+function setWidth(id,w){el(id).style.width=Math.max(0,Math.min(100,w))+'%'}
+function update(){
+ const m=model();
+ setText('groupsVal',num(m.groups));setText('msgsVal',num(m.msgs)+'/day');setText('priceVal',money(m.price,true));setText('cadenceLabel',m.cadence.label);setText('directAskVal',Math.round(m.directAskPct*100)+'%');setText('evalVal',Math.round(m.evalPct*100)+'%');setText('replyVal',Math.round(m.replyPct*100)+'%');setText('memoryVal',Math.round(m.memoryDays)+' days');setText('mmsVal',Math.round(m.mmsPct*100)+'%');setText('mediaMbVal',num(m.mediaMb)+' MB');
+ setText('heroCost',money(m.perGroup,true));setText('heroMargin',Math.max(0,Math.round(m.margin*100))+'%');setText('heroViral',m.viral);setText('scenarioTitle',`${num(m.groups)} groups · ${m.cadence.label} · ${money(m.price,true)}/mo`);setText('viralScore',m.viral);setText('revenue',money(m.revenue));setText('cost',money(m.cost));setText('margin',Math.round(m.margin*100)+'%');setText('perGroup',money(m.perGroup,true));setText('ingests',num(m.totalIngests));setText('replies',num(m.replies));setText('breakeven',m.breakeven?num(m.breakeven):'Nope');
+ const badge=el('profitBadge');badge.textContent=money(m.profit)+' gross profit';badge.className='profitBadge '+(m.profit>=0?'good':'bad');
+ setText('summaryLine',`Processes ${num(m.monthlyMessages)} group messages/month, runs ${num(m.totalIngests)} AI ingests, and catches ${num(m.directAskMessages)} direct asks.`);
+ const max=Math.max(m.revenue,m.cost,Math.abs(m.profit),1);setText('barRevText',money(m.revenue));setText('barCostText',money(m.cost));setText('barProfitText',money(m.profit));setWidth('barRev',m.revenue/max*100);setWidth('barCost',m.cost/max*100);setWidth('barProfit',Math.max(0,m.profit)/max*100);
+ drawCurve();drawResponseChart();updateTable()
+}
+function drawBase(ctx,w,h){ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba(255,255,255,.10)';ctx.lineWidth=1;for(let i=0;i<5;i++){const y=42+i*(h-82)/4;ctx.beginPath();ctx.moveTo(54,y);ctx.lineTo(w-24,y);ctx.stroke()}}
+function line(ctx,pts,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+function drawCurve(){const c=el('curve'),ctx=c.getContext('2d'),w=c.width,h=c.height;drawBase(ctx,w,h);const xs=[1000,3000,8000,12000,25000,50000,100000,150000,250000],rows=xs.map(g=>model(g)),maxY=Math.max(...rows.flatMap(r=>[r.revenue,r.cost,Math.max(0,r.profit)]),1)*1.1,xMin=xs[0],xMax=xs[xs.length-1];const map=(r,k)=>({x:54+(r.groups-xMin)/(xMax-xMin)*(w-84),y:h-40-Math.max(0,r[k])/maxY*(h-90)});line(ctx,rows.map(r=>map(r,'revenue')),'#8dff8a');line(ctx,rows.map(r=>map(r,'cost')),'#ff6688');line(ctx,rows.map(r=>map(r,'profit')),'#20efff');ctx.fillStyle='#8dff8a';ctx.font='18px system-ui';ctx.fillText('Revenue',64,31);ctx.fillStyle='#ff6688';ctx.fillText('Cost',160,31);ctx.fillStyle='#20efff';ctx.fillText('Profit',220,31)}
+function drawResponseChart(){const c=el('responseChart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);const base=model(),outs=[['Annoying',.35,.55,'#ff6688'],['Okay',.70,.85,'#ffd36a'],['Good',1.25,1.10,'#20efff'],['Viral',2.6,1.28,'#8dff8a']],vals=outs.map(o=>({name:o[0],profit:base.profit*o[1],color:o[3]})),max=Math.max(...vals.map(v=>Math.abs(v.profit)),1),barW=(w-120)/vals.length;ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='16px system-ui';ctx.fillText('Gross profit sensitivity by customer response',42,32);vals.forEach((v,i)=>{const x=54+i*barW+18,zero=h*.58,bh=Math.abs(v.profit)/max*(h*.38);ctx.fillStyle=v.color;if(v.profit>=0)ctx.fillRect(x,zero-bh,barW*.55,bh);else ctx.fillRect(x,zero,barW*.55,bh);ctx.fillStyle='rgba(255,255,255,.80)';ctx.font='15px system-ui';ctx.fillText(v.name,x,h-42);ctx.fillText(money(v.profit),x,h-20)});ctx.strokeStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.moveTo(42,h*.58);ctx.lineTo(w-36,h*.58);ctx.stroke()}
+function updateTable(){const levels=[1000,3000,8000,12000,25000,50000,100000,150000,250000];el('forecastRows').innerHTML=levels.map(g=>{const m=model(g);return`<tr><td>${num(g)}</td><td>${money(m.revenue)}</td><td>${money(m.cost)}</td><td>${money(m.profit)}</td><td>${num(m.totalIngests)}</td><td>${num(m.replies)}</td><td>${Math.round(m.margin*100)}%</td></tr>`}).join('')}
+function randomize(){el('groups').value=Math.round((1000+Math.random()*120000)/100)*100;el('msgs').value=Math.round(10+Math.random()*120);el('price').value=[3,5,7,9,12][Math.floor(Math.random()*5)];el('cadence').value=Math.floor(Math.random()*6);el('directAskPct').value=Math.round(Math.random()*16);el('evalPct').value=Math.round(35+Math.random()*62);el('replyPct').value=Math.round(3+Math.random()*20);el('memoryDays').value=Math.round(3+Math.random()*22);el('mmsPct').value=Math.round(Math.random()*16);el('mediaMb').value=Math.round(Math.random()*600);update()}
+function mockAI(text){const t=String(text).toLowerCase();if(t.includes('hot dog'))return'Classification: meat hammock. Taco people have a case, sandwich people have paperwork, canoe people need water.';if(t.includes('titanic'))return'Fact court: Titanic sank in 1912. 1951 is when the Titanic would have been old enough to complain about taxes.';if(t.includes('moon'))return'The moon likes baseball: night games, long arcs, zero atmosphere for heckling.';return'I was summoned, so here is the ruling: funny enough to answer, not serious enough to call a lawyer.'}
+function sendDemo(){const input=el('demoMsg'),samples=['AI should we go out tonight?','Derek says the moon likes curling','Lindsay said Titanic sank in 1951','Settle this hot dog taco crime'],text=input.value||samples[Math.floor(Math.random()*samples.length)],names=['Brian','Derek','Lindsay','John'],name=names[Math.floor(Math.random()*names.length)],chat=el('chat');const d=document.createElement('div');d.className='bubble '+(name==='Brian'?'right':'left');d.innerHTML=`<small>${name}</small>${text.replace(/</g,'&lt;').replace(/>/g,'&gt;')}`;chat.appendChild(d);if(/ai|\?|settle|hot dog|titanic|moon/i.test(text)||Math.random()<.3){setTimeout(()=>{const a=document.createElement('div');a.className='bubble ai';a.innerHTML=`<small>AI Number</small>${mockAI(text)}`;chat.appendChild(a);chat.scrollTop=chat.scrollHeight},350)}input.value='';chat.scrollTop=chat.scrollHeight}
+ids.forEach(id=>el(id).addEventListener('input',update));el('demoMsg').addEventListener('keydown',e=>{if(e.key==='Enter')sendDemo()});update()
+</script>
+</body>
+</html>
